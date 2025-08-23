@@ -128,6 +128,12 @@ void sdl::Window::update() {
   SDL_RenderClear(renderer_);
 }
 
+const sdl::Renderer& sdl::Window::renderer() const noexcept {
+  assert(*this && "Null window");
+  assert(renderer_ && "Null renderer");
+  return renderer_;
+}
+
 sdl::Color sdl::Window::get_renderer_color() const {
   assert(renderer_ && "Null renderer");
   Color color{};

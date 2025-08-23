@@ -71,6 +71,7 @@ namespace sdl{
     void draw_points(std::vector<Point> const& points, NullableColor const& color = api::NULL_VAL);
     void draw_line(Point const& p1, Point const& p2, NullableColor const& color = api::NULL_VAL);
     void update() override;
+    const Renderer &renderer() const noexcept;
     
   private:
     Color get_renderer_color() const;
