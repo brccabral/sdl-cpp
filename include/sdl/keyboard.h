@@ -58,6 +58,11 @@ namespace sdl {
     Num7 = SDLK_7,
     Num8 = SDLK_8,
     Num9 = SDLK_9,
+    // Arrows
+    Right = SDLK_RIGHT,
+    Left = SDLK_LEFT,
+    Up = SDLK_UP,
+    Down = SDLK_DOWN,
     // Others
     Ctrl = SDLK_LCTRL | SDLK_RCTRL,
     LeftCtrl = SDLK_LCTRL,
