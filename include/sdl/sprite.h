@@ -34,7 +34,7 @@ namespace sdl {
     sdl::Surface current() const;
   private:
     std::chrono::milliseconds framerate_;
-    std::chrono::time_point<std::chrono::steady_clock> current_;
+    std::chrono::time_point<std::chrono::high_resolution_clock> current_;
     std::vector<std::pair<sdl::Surface, bool>> frames_;
     unsigned idx_;
   };
