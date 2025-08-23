@@ -37,10 +37,14 @@ namespace sdl{
   namespace api{
     using BaseWindow = memory::Wrapper<SDL_Window, SDL_DestroyWindow>;
     using BaseRenderer = memory::Wrapper<SDL_Renderer, SDL_DestroyRenderer>;
+    using BaseTexture = memory::Wrapper<SDL_Texture, SDL_DestroyTexture>;
   } // namespace sdl::api
 
-  //using Renderer = api::Base<SDL_Renderer, SDL_DestroyRenderer>;
-  using Texture = api::memory::Wrapper<SDL_Texture, SDL_DestroyTexture>;
+  class Texture final : public api::BaseTexture {
+  public:
+    explicit Texture(SDL_Texture *texture) : api::BaseTexture(texture){};
+    explicit Texture(SDL_Renderer *renderer, SDL_Surface *surface) : api::BaseTexture(SDL_CreateTextureFromSurface(renderer, surface)){};
+  };
 
   class Renderer final : public api::BaseRenderer{
   public:

@@ -3,8 +3,8 @@
 class MyDrawable : public sdl::IDrawable
 {
 public:
-  MyDrawable(const std::string &image, const sdl::Renderer& renderer)
-    : texture_{SDL_CreateTextureFromSurface(renderer,sdl::load_bmp(image))} {
+  MyDrawable(const std::string& image, const sdl::Renderer& renderer)
+    : texture_{renderer,sdl::load_bmp(image)} {
   }
   void on_window(sdl::Window& window, sdl::Point const& coords, NullableRect const& src_rect) const override
   {
@@ -18,7 +18,7 @@ int main(int, char **) {
   // Window
   sdl::Window window{"My Window", sdl::Size{500, 500}};
   sdl::Surface surface = sdl::load_bmp("assets/green.bmp");
-  sdl::Texture texture{SDL_CreateTextureFromSurface(window.renderer(), surface)};
+  sdl::Texture texture{window.renderer(), surface};
   MyDrawable drawable{"assets/green.bmp", window.renderer()};
   std::vector<sdl::Point> points={{300, 150}, {300, 155}, {300, 160}};
   sdl::EventHandler handler;
