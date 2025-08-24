@@ -20,6 +20,8 @@
 #include <sdl/keyboard.h> // sdl::KeyboardStateHandler
 #include <sdl/mouse.h>    // sdl::MouseStateHandler
 
+#include "types.h"
+
 namespace sdl {
 
   using Event = SDL_Event;
@@ -35,14 +37,17 @@ namespace sdl {
 
   class EventHandler : private api::BaseHandlerComponent {
     using Action = std::function<void(void)>;
-  public:
+    using Motion = std::function<void(s32, s32, s32, s32)>;
+
+public:
     EventHandler();
     using api::BaseHandlerComponent::get;
     void update();
     void on_quit(Action const& fun);
     void on_press(KeyCode code, Action const& fun);
     void on_click(ClickCode code, Action const& fun);
-   
+    void on_motion(Motion const& fun);
+    
   protected:
     using api::BaseHandlerComponent::add;
     
@@ -50,8 +55,8 @@ namespace sdl {
     void handle_actions();
     KeyboardStateHandler& keyboard_handler_;
     MouseStateHandler& mouse_handler_;
-    std::function<void(void)> on_quit_;
-    bool on_quit_defined_;
+    std::function<void(void)> on_quit_{nullptr};
+    std::function<void(s32, s32, s32, s32)> on_motion_{nullptr};
     std::map<KeyCode, Action> key_actions_;
     std::map<ClickCode, Action> click_actions_;
   };

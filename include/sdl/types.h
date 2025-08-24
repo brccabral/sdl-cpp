@@ -21,7 +21,10 @@ namespace sdl {
   using u8 = Uint8;
   using u16 = Uint16;
   using u32 = Uint32;
-  
+  using s8 = Sint8;
+  using s16 = Sint16;
+  using s32 = Sint32;
+
 } // namespace sdl
 
 #endif // __TYPES_H__

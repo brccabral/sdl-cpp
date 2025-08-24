@@ -2,15 +2,18 @@
 
 sdl::EventHandler::EventHandler()
   : keyboard_handler_(add<KeyboardStateHandler>(false)),
-  mouse_handler_(add<MouseStateHandler>(false)),
-  on_quit_defined_(false)
+  mouse_handler_(add<MouseStateHandler>(false))
 {
 }
 
 void sdl::EventHandler::on_quit(Action const& fun) {
-  assert(!on_quit_defined_ && "Already defined");
-  on_quit_ = fun;
-  on_quit_defined_ = true;
+    assert(!on_quit_ && "Already defined");
+    on_quit_ = fun;
+}
+
+void sdl::EventHandler::on_motion(Motion const& fun) {
+    assert(!on_motion_ && "Already defined");
+    on_motion_ = fun;
 }
 
 void sdl::EventHandler::update() {
@@ -19,8 +22,11 @@ void sdl::EventHandler::update() {
   }*/
   sdl::Event e;
   while (SDL_PollEvent(&e)) {
-    if (on_quit_defined_ && e.type == SDL_QUIT) {
+    if (on_quit_ && e.type == SDL_QUIT) {
       on_quit_();
+    }
+    if (on_motion_ && e.type == SDL_MOUSEMOTION) {
+      on_motion_(e.motion.x, e.motion.y, e.motion.xrel, e.motion.yrel);
     }
   }
   keyboard_handler_.update();
